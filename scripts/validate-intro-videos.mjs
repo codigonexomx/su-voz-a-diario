@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { parse } from 'acorn';
-import { INTRO_VIDEO_CONFIGS, INTRO_VIDEO_CONFIG_2PETER, INTRO_VIDEO_CONFIG_HOSEA, INTRO_VIDEO_CONFIG_REVELATION, getIntroVideoConfig, shouldShowIntroVideo } from '../js/core/constants.js';
+import { INTRO_VIDEO_CONFIGS, INTRO_VIDEO_CONFIG_2PETER, INTRO_VIDEO_CONFIG_HOSEA, INTRO_VIDEO_CONFIG_REVELATION, INTRO_VIDEO_CONFIG_HAGGAI, getIntroVideoConfig, shouldShowIntroVideo } from '../js/core/constants.js';
 import { getIntroVideoId, renderIntroVideoHtml } from '../js/utils/formatters.js';
 
 const readings = JSON.parse(readFileSync('data/readings/2026-10.json', 'utf8'));
@@ -91,6 +91,21 @@ assert(!/<iframe|<script|<link/.test(revelationMarkup));
 assert(!/src="https?:/.test(revelationMarkup), 'Revelation must not contact YouTube before activation');
 assert(existsSync('assets/video-intros/DOIFL7tllR4.jpg'));
 assert(readFileSync('sw.js', 'utf8').includes("'./assets/video-intros/DOIFL7tllR4.jpg'"));
+const decemberReadings = JSON.parse(readFileSync('data/readings/2026-12.json', 'utf8'));
+const haggaiDates = ['2026-12-24', '2026-12-25', '2026-12-26'];
+assert.deepEqual(decemberReadings.filter(r => r.reference.startsWith('Hageo ')).map(r => r.date), haggaiDates);
+for (const { date } of decemberReadings) {
+    assert.equal(getIntroVideoConfig(date) === INTRO_VIDEO_CONFIG_HAGGAI, haggaiDates.includes(date));
+}
+assert.equal(getIntroVideoId(INTRO_VIDEO_CONFIG_HAGGAI), 'RzcfNEg_N9U');
+const haggaiMarkup = renderIntroVideoHtml(INTRO_VIDEO_CONFIG_HAGGAI);
+assert(haggaiMarkup.includes('Introducción al libro de Hageo'));
+assert(haggaiMarkup.includes('data-action="load-intro-video"'));
+assert(haggaiMarkup.includes('src="./assets/video-intros/RzcfNEg_N9U.jpg"'));
+assert(haggaiMarkup.includes('href="https://www.youtube.com/watch?v=RzcfNEg_N9U"'));
+assert(!/<iframe|src="https?:/.test(haggaiMarkup));
+assert(existsSync('assets/video-intros/RzcfNEg_N9U.jpg'));
+assert(readFileSync('sw.js', 'utf8').includes("'./assets/video-intros/RzcfNEg_N9U.jpg'"));
 const escaped = renderIntroVideoHtml({ ...INTRO_VIDEO_CONFIG_2PETER, title: '<script>bad</script>', note: '<img src=x>' });
 assert(!/<script|<img src=x/.test(escaped));
 for (const config of INTRO_VIDEO_CONFIGS.filter(config => config.inlinePlayer !== true)) {
@@ -179,6 +194,15 @@ for (const date of ['2026-11-17', '2026-11-23']) {
 }
 assert.equal(created.length, 3);
 assert.equal(load.call(app, { closest: () => null }), false);
+for (const date of haggaiDates) {
+    assert(shouldShowIntroVideo(date));
+    card.dataset.introDate = date;
+    frame.player = null;
+    assert.equal(load.call(app, button), true);
+    assert.equal(frame.player.src, 'https://www.youtube-nocookie.com/embed/RzcfNEg_N9U?autoplay=1&playsinline=1&rel=0');
+    assert.equal(frame.player.title, INTRO_VIDEO_CONFIG_HAGGAI.title);
+    assert.equal(load.call(app, button), false);
+}
 for (const name of ['renderHome', 'renderViewContent']) {
     const method = find(tree, name);
     const body = source.slice(method.start, method.end);
@@ -190,4 +214,4 @@ assert(source.includes('this.loadIntroVideo(introVideoBtn)'));
 const css = readFileSync('css/styles.css', 'utf8');
 assert.match(css, /\.intro-video-title\s*\{[^}]*color:\s*var\(--text-main\)/);
 assert.match(css, /\.intro-video-frame-inline\s*\{[^}]*min-height:\s*200px/);
-console.log('OK: 2 Peter October 24-27, Hosea November 1-4 and Revelation November 18-22 only; historical dates preserved; opt-in inline player, safe URLs, offline guard, no duplicate player and unchanged reading position');
+console.log('OK: 2 Peter October 24-27, Hosea November 1-4 Revelation November 18-22 and Haggai December 24-26 only; historical dates preserved; opt-in inline player, safe URLs, offline guard, no duplicate player and unchanged reading position');

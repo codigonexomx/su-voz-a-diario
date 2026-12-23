@@ -1400,7 +1400,7 @@ console.log('[App] Inicialización completada');
         analyticsService.init({
             platform: this.getAnalyticsPlatform(),
             appVersion: '2.1',
-            pwaVersion: '287'
+            pwaVersion: '288'
         });
         window.SuVozAnalytics = analyticsService;
     },

@@ -73,6 +73,16 @@ export const INTRO_VIDEO_CONFIG_REVELATION = {
     note: 'Antes de comenzar la lectura de Apocalipsis, te recomendamos ver esta introducción para comprender mejor su contexto, mensaje y propósito.'
 };
 
+export const INTRO_VIDEO_CONFIG_HAGGAI = {
+    startDate: '2026-12-24',
+    endDate: '2026-12-26',
+    url: 'https://www.youtube.com/embed/RzcfNEg_N9U',
+    inlinePlayer: true,
+    label: '🎬 Video introductorio',
+    title: 'Introducción al libro de Hageo',
+    note: 'Antes de comenzar la lectura de Hageo, te recomendamos ver esta introducción para comprender mejor su contexto, mensaje y propósito.'
+};
+
 export const INTRO_VIDEO_CONFIGS = [
     INTRO_VIDEO_CONFIG,
     INTRO_VIDEO_CONFIG_2TIMOTHY,
@@ -81,7 +91,8 @@ export const INTRO_VIDEO_CONFIGS = [
     INTRO_VIDEO_CONFIG_1SAMUEL,
     INTRO_VIDEO_CONFIG_2PETER,
     INTRO_VIDEO_CONFIG_HOSEA,
-    INTRO_VIDEO_CONFIG_REVELATION
+    INTRO_VIDEO_CONFIG_REVELATION,
+    INTRO_VIDEO_CONFIG_HAGGAI
 ];
 
 export function getIntroVideoConfig(dateStr) {
