@@ -3,6 +3,9 @@ import fs from 'node:fs';
 const load=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const index=load('data/readings/index.json'),aggregate=load('data/readings.json');
 assert.equal(new Set(index.map(r=>r.date)).size,index.length,'Fechas repetidas en índice');
+const approved=load('docs/preguntas-aprobadas-enero-febrero-2027.json');
+assert.equal(approved.length,59);
+assert.deepEqual(index.filter(r=>/^2027-0[12]-/.test(r.date)).map(({date,reference,dailyQuestion})=>({date,reference,dailyQuestion})),approved);
 const files=new Map();let texts=0,tla=0;
 for(const item of index){
  assert(/^\d{4}-\d\d-\d\d$/.test(item.date),item.date);
@@ -13,6 +16,7 @@ for(const item of index){
  const matches=files.get(item.file).filter(r=>r.date===item.date);
  assert.equal(matches.length,1,`Una lectura por fecha: ${item.date}`);
  const r=matches[0];assert.equal(r.reference,item.reference,`Referencia ${item.date}`);
+ if(/^2027-0[12]-/.test(item.date))assert.equal(item.dailyQuestion,r.dailyQuestion,`Pregunta índice/mes ${item.date}`);
  for(const version of ['rvr60','ntv']){assert(r.versions?.[version]?.trim(),`${item.date} ${version}`);texts++;}
  if(r.versions?.tla){assert(r.versions.tla.trim());tla++;texts++;}
  const copies=aggregate.filter(a=>a.date===item.date);assert.equal(copies.length,1,item.date);
