@@ -2003,5 +2003,418 @@
         "month": "2026-12",
         "file": "data/readings/2026-12.json",
         "dailyQuestion": "El Señor escuchó a quienes le temían y honraban su nombre, y declaró que serían su especial tesoro. ¿Cómo nos anima esta certeza a cerrar el año recordando la fidelidad de Dios y comenzar el siguiente perseverando en honrarlo?"
+    },
+    {
+        "date": "2027-01-01",
+        "reference": "Ester 1:1-12",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-02",
+        "reference": "Ester 1:13-22",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-03",
+        "reference": "Ester 2:1-18",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-04",
+        "reference": "Ester 2:19-3:6",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-05",
+        "reference": "Ester 3:7-15",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-06",
+        "reference": "Ester 4:1-17",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-07",
+        "reference": "Ester 5:1-14",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-08",
+        "reference": "Ester 6:1-14",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-09",
+        "reference": "Ester 7:1-10",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-10",
+        "reference": "Ester 8:1-17",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-11",
+        "reference": "Ester 9:1-16",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-12",
+        "reference": "Ester 9:17-10:3",
+        "bookId": "est",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-13",
+        "reference": "Filemón 1:1-14",
+        "bookId": "phm",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-14",
+        "reference": "Filemón 1:15-25",
+        "bookId": "phm",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-15",
+        "reference": "2 Juan 1:1-6",
+        "bookId": "2jn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-16",
+        "reference": "2 Juan 1:7-13",
+        "bookId": "2jn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-17",
+        "reference": "Juan 1:1-14",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-18",
+        "reference": "Juan 1:15-28",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-19",
+        "reference": "Juan 1:29-42",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-20",
+        "reference": "Juan 1:43-51",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-21",
+        "reference": "Juan 2:1-12",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-22",
+        "reference": "Juan 2:13-25",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-23",
+        "reference": "Juan 3:1-8",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-24",
+        "reference": "Juan 3:9-21",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-25",
+        "reference": "Juan 3:22-36",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-26",
+        "reference": "Juan 4:1-14",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-27",
+        "reference": "Juan 4:15-26",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-28",
+        "reference": "Juan 4:27-42",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-29",
+        "reference": "Juan 4:43-54",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-30",
+        "reference": "Juan 5:1-15",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-01-31",
+        "reference": "Juan 5:16-29",
+        "bookId": "jhn",
+        "month": "2027-01",
+        "file": "data/readings/2027-01.json"
+    },
+    {
+        "date": "2027-02-01",
+        "reference": "Juan 5:30-47",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-02",
+        "reference": "Juan 6:1-15",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-03",
+        "reference": "Juan 6:16-27",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-04",
+        "reference": "Juan 6:28-40",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-05",
+        "reference": "Juan 6:41-59",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-06",
+        "reference": "Juan 6:60-71",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-07",
+        "reference": "Juan 7:1-13",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-08",
+        "reference": "Juan 7:14-24",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-09",
+        "reference": "Juan 7:25-36",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-10",
+        "reference": "Juan 7:37-53",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-11",
+        "reference": "Juan 8:1-11",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-12",
+        "reference": "Juan 8:12-20",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-13",
+        "reference": "Juan 8:21-30",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-14",
+        "reference": "Juan 8:31-47",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-15",
+        "reference": "Juan 8:48-59",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-16",
+        "reference": "Juan 9:1-12",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-17",
+        "reference": "Juan 9:13-23",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-18",
+        "reference": "Juan 9:24-34",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-19",
+        "reference": "Juan 9:35-41",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-20",
+        "reference": "Juan 10:1-10",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-21",
+        "reference": "Juan 10:11-18",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-22",
+        "reference": "Juan 10:19-30",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-23",
+        "reference": "Juan 10:31-42",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-24",
+        "reference": "Juan 11:1-16",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-25",
+        "reference": "Juan 11:17-27",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-26",
+        "reference": "Juan 11:28-37",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-27",
+        "reference": "Juan 11:38-44",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
+    },
+    {
+        "date": "2027-02-28",
+        "reference": "Juan 11:45-57",
+        "bookId": "jhn",
+        "month": "2027-02",
+        "file": "data/readings/2027-02.json"
     }
 ]

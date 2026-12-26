@@ -5,7 +5,9 @@ const index=load('data/readings/index.json'),aggregate=load('data/readings.json'
 assert.equal(new Set(index.map(r=>r.date)).size,index.length,'Fechas repetidas en índice');
 const files=new Map();let texts=0,tla=0;
 for(const item of index){
- assert(/^2026-\d\d-\d\d$/.test(item.date),item.date);
+ assert(/^\d{4}-\d\d-\d\d$/.test(item.date),item.date);
+ assert.equal(new Date(item.date).toISOString().slice(0,10),item.date);
+ assert.equal(item.month,item.date.slice(0,7));
  assert(fs.existsSync(item.file),item.file);
  if(!files.has(item.file))files.set(item.file,load(item.file));
  const matches=files.get(item.file).filter(r=>r.date===item.date);
