@@ -83,6 +83,16 @@ export const INTRO_VIDEO_CONFIG_HAGGAI = {
     note: 'Antes de comenzar la lectura de Hageo, te recomendamos ver esta introducción para comprender mejor su contexto, mensaje y propósito.'
 };
 
+export const INTRO_VIDEO_CONFIG_MALACHI = {
+    startDate: '2026-12-27',
+    endDate: '2026-12-31',
+    url: 'https://www.youtube.com/embed/ok2GX3XNZr8',
+    inlinePlayer: true,
+    label: '🎬 Video introductorio',
+    title: 'Introducción al libro de Malaquías',
+    note: 'Antes de comenzar la lectura de Malaquías, te recomendamos ver esta introducción para comprender mejor su contexto, mensaje y propósito.'
+};
+
 export const INTRO_VIDEO_CONFIGS = [
     INTRO_VIDEO_CONFIG,
     INTRO_VIDEO_CONFIG_2TIMOTHY,
@@ -92,7 +102,8 @@ export const INTRO_VIDEO_CONFIGS = [
     INTRO_VIDEO_CONFIG_2PETER,
     INTRO_VIDEO_CONFIG_HOSEA,
     INTRO_VIDEO_CONFIG_REVELATION,
-    INTRO_VIDEO_CONFIG_HAGGAI
+    INTRO_VIDEO_CONFIG_HAGGAI,
+    INTRO_VIDEO_CONFIG_MALACHI
 ];
 
 export function getIntroVideoConfig(dateStr) {
