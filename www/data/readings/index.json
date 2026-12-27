@@ -2010,7 +2010,7 @@
         "bookId": "est",
         "month": "2027-01",
         "file": "data/readings/2027-01.json",
-        "dailyQuestion": "Durante muchos días, el rey mostró a sus invitados las riquezas de su reino. ¿Qué nos deja ver su reacción ante la negativa de Vasti acerca de los límites de su poder?"
+        "dailyQuestion": "¿Qué pidió el rey a la reina Vasti y cómo reaccionó él ante su negativa?"
     },
     {
         "date": "2027-01-02",
@@ -2026,7 +2026,7 @@
         "bookId": "est",
         "month": "2027-01",
         "file": "data/readings/2027-01.json",
-        "dailyQuestion": "Mardoqueo había criado a Ester como a una hija. ¿Qué nos dice de su amor por ella el hecho de que cada día se acercara al patio para saber cómo estaba y qué le sucedía?"
+        "dailyQuestion": "Ester siguió el consejo de Mardoqueo y no reveló a qué pueblo pertenecía. ¿Cómo cuidó Mardoqueo de Ester mientras ella estaba en la casa de las mujeres y cómo llegó ella a ser reina?"
     },
     {
         "date": "2027-01-04",
@@ -2066,7 +2066,7 @@
         "bookId": "est",
         "month": "2027-01",
         "file": "data/readings/2027-01.json",
-        "dailyQuestion": "Amán creyó que el rey deseaba honrarlo a él. ¿Qué descubrimos acerca de los deseos de su corazón al escuchar cómo propuso que se honrara a ese hombre?"
+        "dailyQuestion": "Amán pensó que el rey quería honrarlo a él. ¿Qué honores propuso y a quién tuvo que rendírselos por orden del rey?"
     },
     {
         "date": "2027-01-09",
@@ -2090,7 +2090,7 @@
         "bookId": "est",
         "month": "2027-01",
         "file": "data/readings/2027-01.json",
-        "dailyQuestion": "Los judíos se reunieron para defender su vida. ¿Por qué será importante que el relato repita tres veces que no se apoderaron de los bienes de sus enemigos?"
+        "dailyQuestion": "Los enemigos de los judíos esperaban dominarlos el día trece del mes de Adar. ¿Qué hicieron los judíos para defender su vida y qué les sucedió a sus enemigos?"
     },
     {
         "date": "2027-01-12",
@@ -2098,7 +2098,7 @@
         "bookId": "est",
         "month": "2027-01",
         "file": "data/readings/2027-01.json",
-        "dailyQuestion": "Al recordar los días en que su tristeza se convirtió en alegría, los judíos debían enviarse alimentos y dar regalos a los pobres. ¿Cómo permitían estas acciones que otros participaran de su alegría?"
+        "dailyQuestion": "Los judíos establecieron la fiesta de Purim para recordar los días en que su tristeza se convirtió en alegría. ¿Cómo debían celebrar esos días cada año?"
     },
     {
         "date": "2027-01-13",
@@ -2138,7 +2138,7 @@
         "bookId": "jhn",
         "month": "2027-01",
         "file": "data/readings/2027-01.json",
-        "dailyQuestion": "El Verbo, por medio de quien todo fue hecho, se hizo carne y habitó entre nosotros. ¿Qué nos enseña acerca de la gloria del Hijo la manera en que Juan la relaciona con la gracia y la verdad?"
+        "dailyQuestion": "Juan dice que el Verbo se hizo carne y habitó entre nosotros. ¿Qué dice que vimos en él?"
     },
     {
         "date": "2027-01-18",
@@ -2170,7 +2170,7 @@
         "bookId": "jhn",
         "month": "2027-01",
         "file": "data/readings/2027-01.json",
-        "dailyQuestion": "Los sirvientes llenaron las tinajas de agua y llevaron al encargado del banquete lo que Jesús les mandó sacar. ¿Qué pudieron conocer, al obedecer a Jesús, que el encargado ignoraba aun después de probar el vino?"
+        "dailyQuestion": "¿Qué hizo Jesús en las bodas de Caná y cómo respondieron sus discípulos al ver esta primera señal?"
     },
     {
         "date": "2027-01-22",
@@ -2330,7 +2330,7 @@
         "bookId": "jhn",
         "month": "2027-02",
         "file": "data/readings/2027-02.json",
-        "dailyQuestion": "Los guardias volvieron sin arrestar a Jesús, impresionados por su manera de hablar. ¿Qué pone de manifiesto la pregunta de Nicodemo acerca de la disposición de los fariseos a escuchar a Jesús antes de juzgarlo?"
+        "dailyQuestion": "Los guardias volvieron sin arrestar a Jesús y dijeron que jamás nadie había hablado como él. ¿Qué recordó Nicodemo a los fariseos acerca de lo que exigía la ley antes de juzgar a alguien?"
     },
     {
         "date": "2027-02-11",
@@ -2378,7 +2378,7 @@
         "bookId": "jhn",
         "month": "2027-02",
         "file": "data/readings/2027-02.json",
-        "dailyQuestion": "Al ver al hombre ciego de nacimiento, los discípulos preguntaron quién había pecado. ¿Cómo cambió Jesús la manera de mirar a ese hombre al hablar de las obras que Dios manifestaría en él?"
+        "dailyQuestion": "Los discípulos preguntaron quién había pecado para que el hombre naciera ciego. ¿Qué respondió Jesús y qué hizo después?"
     },
     {
         "date": "2027-02-17",
@@ -2458,7 +2458,7 @@
         "bookId": "jhn",
         "month": "2027-02",
         "file": "data/readings/2027-02.json",
-        "dailyQuestion": "Al ver llorar a María y a quienes la acompañaban, Jesús se conmovió y también lloró. ¿Qué nos enseñan sus lágrimas sobre la manera en que compartió el dolor de quienes amaban a Lázaro?"
+        "dailyQuestion": "¿Cómo reaccionó Jesús al ver llorar a María y a quienes la acompañaban, y qué dijeron algunos de ellos al verlo llorar?"
     },
     {
         "date": "2027-02-27",
