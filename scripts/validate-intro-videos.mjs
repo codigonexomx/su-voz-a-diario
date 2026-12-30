@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { parse } from 'acorn';
-import { INTRO_VIDEO_CONFIGS, INTRO_VIDEO_CONFIG_2PETER, INTRO_VIDEO_CONFIG_HOSEA, INTRO_VIDEO_CONFIG_REVELATION, INTRO_VIDEO_CONFIG_HAGGAI, INTRO_VIDEO_CONFIG_MALACHI, getIntroVideoConfig, shouldShowIntroVideo } from '../js/core/constants.js';
+import { INTRO_VIDEO_CONFIGS, INTRO_VIDEO_CONFIG_2PETER, INTRO_VIDEO_CONFIG_HOSEA, INTRO_VIDEO_CONFIG_REVELATION, INTRO_VIDEO_CONFIG_HAGGAI, INTRO_VIDEO_CONFIG_MALACHI, INTRO_VIDEO_CONFIG_ESTHER, getIntroVideoConfig, shouldShowIntroVideo } from '../js/core/constants.js';
 import { getIntroVideoId, renderIntroVideoHtml } from '../js/utils/formatters.js';
 
 const readings = JSON.parse(readFileSync('data/readings/2026-10.json', 'utf8'));
@@ -120,7 +120,24 @@ assert(malachiMarkup.includes('href="https://www.youtube.com/watch?v=ok2GX3XNZr8
 assert(!/<iframe|src="https?:/.test(malachiMarkup));
 assert(existsSync('assets/video-intros/ok2GX3XNZr8.jpg'));
 assert(readFileSync('sw.js', 'utf8').includes("'./assets/video-intros/ok2GX3XNZr8.jpg'"));
-assert.equal(getIntroVideoConfig('2027-01-01'), null);
+const januaryReadings = JSON.parse(readFileSync('data/readings/2027-01.json', 'utf8'));
+const estherDates = ['2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04', '2027-01-05', '2027-01-06'];
+for (const date of estherDates) {
+    assert(januaryReadings.find(r => r.date === date)?.reference.startsWith('Ester '));
+    assert.equal(getIntroVideoConfig(date), INTRO_VIDEO_CONFIG_ESTHER);
+}
+for (const { date, reference } of januaryReadings) {
+    if (reference.startsWith('Ester ') && date > '2027-01-06') assert.equal(getIntroVideoConfig(date), null);
+}
+assert.equal(getIntroVideoId(INTRO_VIDEO_CONFIG_ESTHER), 'HHI7lRIvcBY');
+const estherMarkup = renderIntroVideoHtml(INTRO_VIDEO_CONFIG_ESTHER);
+assert(estherMarkup.includes('Introducción al libro de Ester'));
+assert(estherMarkup.includes('data-action="load-intro-video"'));
+assert(estherMarkup.includes('src="./assets/video-intros/HHI7lRIvcBY.jpg"'));
+assert(estherMarkup.includes('href="https://www.youtube.com/watch?v=HHI7lRIvcBY"'));
+assert(!/<iframe|src="https?:/.test(estherMarkup));
+assert(existsSync('assets/video-intros/HHI7lRIvcBY.jpg'));
+assert(readFileSync('sw.js', 'utf8').includes("'./assets/video-intros/HHI7lRIvcBY.jpg'"));
 const escaped = renderIntroVideoHtml({ ...INTRO_VIDEO_CONFIG_2PETER, title: '<script>bad</script>', note: '<img src=x>' });
 assert(!/<script|<img src=x/.test(escaped));
 for (const config of INTRO_VIDEO_CONFIGS.filter(config => config.inlinePlayer !== true)) {
@@ -227,6 +244,15 @@ for (const date of malachiDates) {
     assert.equal(frame.player.title, INTRO_VIDEO_CONFIG_MALACHI.title);
     assert.equal(load.call(app, button), false);
 }
+for (const date of estherDates) {
+    assert(shouldShowIntroVideo(date));
+    card.dataset.introDate = date;
+    frame.player = null;
+    assert.equal(load.call(app, button), true);
+    assert.equal(frame.player.src, 'https://www.youtube-nocookie.com/embed/HHI7lRIvcBY?autoplay=1&playsinline=1&rel=0');
+    assert.equal(frame.player.title, INTRO_VIDEO_CONFIG_ESTHER.title);
+    assert.equal(load.call(app, button), false);
+}
 for (const name of ['renderHome', 'renderViewContent']) {
     const method = find(tree, name);
     const body = source.slice(method.start, method.end);
@@ -238,4 +264,4 @@ assert(source.includes('this.loadIntroVideo(introVideoBtn)'));
 const css = readFileSync('css/styles.css', 'utf8');
 assert.match(css, /\.intro-video-title\s*\{[^}]*color:\s*var\(--text-main\)/);
 assert.match(css, /\.intro-video-frame-inline\s*\{[^}]*min-height:\s*200px/);
-console.log('OK: 2 Peter October 24-27, Hosea November 1-4 Revelation November 18-22, Haggai December 24-26 and Malachi December 27-31 only; historical dates preserved; opt-in inline player, safe URLs, offline guard, no duplicate player and unchanged reading position');
+console.log('OK: 2 Peter October 24-27, Hosea November 1-4 Revelation November 18-22, Haggai December 24-26, Malachi December 27-31 and Esther January 1-6 only; historical dates preserved; opt-in inline player, safe URLs, offline guard, no duplicate player and unchanged reading position');

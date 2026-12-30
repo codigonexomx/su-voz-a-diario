@@ -93,6 +93,16 @@ export const INTRO_VIDEO_CONFIG_MALACHI = {
     note: 'Antes de comenzar la lectura de Malaquías, te recomendamos ver esta introducción para comprender mejor su contexto, mensaje y propósito.'
 };
 
+export const INTRO_VIDEO_CONFIG_ESTHER = {
+    startDate: '2027-01-01',
+    endDate: '2027-01-06',
+    url: 'https://www.youtube.com/embed/HHI7lRIvcBY',
+    inlinePlayer: true,
+    label: '🎬 Video introductorio',
+    title: 'Introducción al libro de Ester',
+    note: 'Antes de comenzar la lectura de Ester, te recomendamos ver esta introducción para comprender mejor su contexto, mensaje y propósito.'
+};
+
 export const INTRO_VIDEO_CONFIGS = [
     INTRO_VIDEO_CONFIG,
     INTRO_VIDEO_CONFIG_2TIMOTHY,
@@ -103,7 +113,8 @@ export const INTRO_VIDEO_CONFIGS = [
     INTRO_VIDEO_CONFIG_HOSEA,
     INTRO_VIDEO_CONFIG_REVELATION,
     INTRO_VIDEO_CONFIG_HAGGAI,
-    INTRO_VIDEO_CONFIG_MALACHI
+    INTRO_VIDEO_CONFIG_MALACHI,
+    INTRO_VIDEO_CONFIG_ESTHER
 ];
 
 export function getIntroVideoConfig(dateStr) {

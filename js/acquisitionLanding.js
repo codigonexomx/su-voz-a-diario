@@ -114,7 +114,7 @@ async function init() {
     analyticsService.init({
         platform,
         appVersion: '2.1',
-        pwaVersion: '292'
+        pwaVersion: '293'
     });
 
     track('acquisition_landing_view', {
