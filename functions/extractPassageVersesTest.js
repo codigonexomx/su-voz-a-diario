@@ -1,4 +1,4 @@
-const cheerio = require("cheerio");
+const { verseMarkup } = require("./verseMarkup");
 
 function getHtmlAttribute(attributes, name) {
   const match = String(attributes || "").match(
@@ -71,29 +71,8 @@ function extractPassageVerses(content) {
     
     const verseHtml = html.slice(marker.end, nextMarker?.start ?? html.length);
     
-    const $pre = cheerio.load(precedingHtml, null, false);
-    const $verse = cheerio.load(verseHtml, null, false);
-    
-    const subtitles = [];
-    $pre('.s, .s1, .s2, .s3, .heading').each((i, el) => subtitles.push($pre(el).text().trim()));
-    $verse('.s, .s1, .s2, .s3, .heading').each((i, el) => {
-       subtitles.push($verse(el).text().trim());
-       $verse(el).remove();
-    });
-    
-    const footnotes = [];
-    $verse('.f, .note, .footnote').each((i, el) => {
-       footnotes.push($verse(el).text().trim());
-       $verse(el).remove();
-    });
-    
-    const crossReferences = [];
-    $verse('.r, .x, .crossreference').each((i, el) => {
-       crossReferences.push($verse(el).text().trim());
-       $verse(el).remove();
-    });
-    
-    const cleanVerseHtml = $verse.html();
+    const { subtitles, footnotes, crossReferences, cleanVerseHtml } =
+      verseMarkup(precedingHtml, verseHtml, false);
     const text = htmlToPlainText(removeVisualVerseLabels(cleanVerseHtml));
 
     if (text) {

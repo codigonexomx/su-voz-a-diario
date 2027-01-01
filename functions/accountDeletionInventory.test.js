@@ -12,6 +12,8 @@ const record = (path, data, updateTime = updated) => ({ path, data, updateTime }
 const user = () => ({ uid, email: "owner@example.test", emailVerified: true, disabled: false, customClaims: {} });
 const fixtures = () => [
   record(`accountDeletionRequests/${reference}`, { uid, status: "pending", email: "owner@example.test" }),
+  record(`privateLibraries/${uid}`, {}), record(`privateLibraryParts/${uid}.0`, { uid }),
+  record("privateLibraries/other", {}), record("privateLibraryParts/other.0", { uid: "other" }),
   record("communityConfiguration/moderation", { moderatorUid: "fixture-moderator" }),
   record(`communityProfiles/${uid}`, { displayName: "PRIVATE TEXT" }),
   record("userProfiles/other", { uid, text: "OTHER PRIVATE PROFILE" }),
@@ -68,6 +70,8 @@ async function run() {
   for (const excluded of ["communityPosts/foreign-post", "communityReactions/unrelated", "notifications/foreign", "userProfiles/other",
     `communityRateLimits/${uid}_other_post`, "communityBlocks/other/authors/third", `accountDeletionRequests/${reference}`]) assert(!paths.has(excluded), excluded);
   assert.equal(before, JSON.stringify([...transport.docs]));
+  assert(paths.has(`privateLibraries/${uid}`) && paths.has(`privateLibraryParts/${uid}.0`));
+  assert(!paths.has("privateLibraries/other") && !paths.has("privateLibraryParts/other.0"));
   assert(paths.has("notifications/prayer-associated"));
   assert(!paths.has("notifications/prayer-unrelated"));
   assert.equal(result.approvedForDeletion, false); assert.equal(result.transactionalSnapshot, false);

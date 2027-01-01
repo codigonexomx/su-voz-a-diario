@@ -1,7 +1,11 @@
 export function accountErrorMessage(error) {
     const messages = {
-        'auth/email-already-in-use': 'Ese correo ya tiene una cuenta. No se ha cambiado tu identidad actual.',
-        'auth/credential-already-in-use': 'Ese correo ya tiene una cuenta. No se ha cambiado tu identidad actual.',
+        'account/session-changed': 'La sesión cambió. Cierra esta ventana y revisa tu cuenta.',
+        'account/busy': 'Espera a que termine la operación anterior.',
+        'auth/user-not-found': 'Revisa el correo y la contraseña.',
+        'auth/wrong-password': 'Revisa el correo y la contraseña.',
+        'auth/email-already-in-use': 'Ese correo ya tiene una cuenta. Tu sesión sigue igual. Puedes iniciar sesión o restablecer la contraseña.',
+        'auth/credential-already-in-use': 'Ese correo ya tiene una cuenta. Tu sesión sigue igual. Puedes iniciar sesión o restablecer la contraseña.',
         'auth/operation-not-allowed': 'El acceso con correo no está disponible todavía.',
         'auth/invalid-credential': 'No se pudo acceder. Revisa el correo y la contraseña.',
         'auth/invalid-email': 'Revisa el correo electrónico.',
@@ -11,7 +15,7 @@ export function accountErrorMessage(error) {
         'auth/network-request-failed': 'Revisa tu conexión y vuelve a intentarlo.',
         'account/switch-confirmation-required': 'Confirma el cambio de identidad antes de recuperar la cuenta.',
     };
-    return messages[error?.code] || 'No se pudo completar la operación. Tu respaldo local no se ha borrado.';
+    return messages[error?.code] || 'No se pudo completar la operación. Tus datos locales se conservan.';
 }
 
 function failure(code) { const error = new Error(code); error.code = code; return error; }
@@ -47,13 +51,29 @@ export class AccountRecoveryService {
         });
     }
 
-    async recover(email, password, confirmed = false) {
+    recover(email, password, confirmed = false) {
+        return this.switchIdentity(confirmed, () =>
+            this.sdk.signInWithEmailAndPassword(this.auth, String(email).trim(), password));
+    }
+
+    logout(confirmed = false) {
+        // Replace the linked session only when Firebase can establish a guest session.
+        return this.switchIdentity(confirmed, () => this.sdk.signInAnonymously(this.auth), true);
+    }
+
+    async switchIdentity(confirmed, authenticate, requireLinked = false) {
         return this.run(async () => {
-            if (!confirmed) throw failure('account/switch-confirmation-required');
-            const previousUid = this.user().uid;
+            if (confirmed !== true) throw failure('account/switch-confirmation-required');
+            const previous = this.user();
+            if (requireLinked && previous.isAnonymous !== false) throw failure('account/session-changed');
+            const previousUid = previous.uid;
+            const anonymous = previous.isAnonymous;
             await this.beforeRecover();
             try {
-                const result = await this.sdk.signInWithEmailAndPassword(this.auth, String(email).trim(), password);
+                if (this.user().uid !== previousUid || this.user().isAnonymous !== anonymous) {
+                    throw failure('account/session-changed');
+                }
+                const result = await authenticate();
                 this.onChanged(result.user, previousUid);
                 return result.user;
             } finally {

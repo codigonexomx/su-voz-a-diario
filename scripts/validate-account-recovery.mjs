@@ -57,6 +57,37 @@ const refreshing = service.refresh();
 await assert.rejects(service.refresh(), e => e.code === 'account/busy');
 release(); await refreshing;
 assert(!accountErrorMessage({ message: 'password=private', code: 'unknown' }).includes('private'));
+// A failed switch must never sign out first or replace a newer session.
+const owner = { uid: 'owner', isAnonymous: false };
+const session = { currentUser: owner };
+let attempts = 0, resumed = 0, concurrentSwitch = false;
+const logoutService = new AccountRecoveryService({
+    auth: session,
+    sdk: { signInAnonymously: async () => {
+        attempts++;
+        throw { code: 'auth/network-request-failed' };
+    } },
+    beforeRecover: async () => {
+        if (concurrentSwitch) session.currentUser = { uid: 'other-tab', isAnonymous: false };
+    },
+    afterRecover: async () => { resumed++; },
+    onChanged: () => assert.fail('A failed operation cannot replace the current user')
+});
+await assert.rejects(logoutService.logout(false), { code: 'account/switch-confirmation-required' });
+assert.equal(attempts, 0);
+await assert.rejects(logoutService.logout(true), { code: 'auth/network-request-failed' });
+assert.equal(session.currentUser, owner);
+assert.equal(resumed, 1);
+concurrentSwitch = true;
+await assert.rejects(logoutService.logout(true), { code: 'account/session-changed' });
+assert.equal(session.currentUser.uid, 'other-tab');
+assert.equal(resumed, 2);
+session.currentUser = { uid: 'guest', isAnonymous: true };
+await assert.rejects(logoutService.logout(true), { code: 'account/session-changed' });
+assert.equal(attempts, 1);
+assert.equal(session.currentUser.uid, 'guest');
+console.log('OK: failed logout retains session, concurrent identity changes abort, guest logout blocked');
+
 const appSource = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
 const appTree = parse(appSource, { ecmaVersion: 'latest', sourceType: 'module' });
 function findProperty(node, name) {

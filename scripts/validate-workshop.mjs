@@ -293,7 +293,7 @@ check(appSource.includes("else if (view === 'stats') {\n    this.renderStats();"
     && readFileSync('js/JourneyView.js', 'utf8').includes("renderViewHeader('Historial personal'"), 'legacy personal reviews remain accessible without the retired title');
 const exportNode = appNode.properties.find(p => p.key?.name === 'exportAllData').value;
 let exportedBlob;
-const exportContext = vm.createContext({ console, Blob, Date, WORKSHOP_KEY, validateWorkshopState, exportJourney,
+const exportContext = vm.createContext({ backupDialog: async () => ({ plain: true }), MAX_BACKUP_BYTES: 20971520, console, Blob, Date, WORKSHOP_KEY, validateWorkshopState, exportJourney,
     localStorage: live, window: { ShareService: { exportBackup: async blob => { exportedBlob = blob; return { canceled: true }; } } },
     MeditationSessionStorage: { pendingSessions: new Map(), getIndexKey: () => 'su-voz-meditation-index', getAllMetadata: () => [] } });
 const exportMethod = vm.runInContext('(' + appSource.slice(exportNode.start, exportNode.end) + ')', exportContext);

@@ -60,7 +60,7 @@ function example(index, state, ui, bible) {
         <h3 class="wt-question">${['¿Qué ves en el pasaje?', '¿Qué comunica el pasaje?', '¿Cómo se relaciona con la vida?'][step]}</h3>
         <details><summary>Ver una orientación</summary><p>${help[step]}</p></details>
         <label for="wt-exercise">${labels[step]}</label><textarea id="wt-exercise" data-workshop-exercise data-passage="${id}" data-stage="${step}" rows="3" maxlength="2000" placeholder="${['Lo que observo y dónde lo encuentro…', 'La enseñanza que comprendo en este contexto…', 'Mi respuesta ante Dios y una aplicación concreta…'][step]}">${esc(state.drafts[l.id]?.[id]?.[step] || '')}</textarea>
-        <p class="wt-small" data-workshop-save-status role="status">${ui.saveError ? 'No se pudo guardar este cambio. Conserva el texto antes de salir.' : 'Ejercicio privado · Guardado solo en este dispositivo.'}</p></section>`;
+        <p class="wt-small" data-workshop-save-status role="status">${ui.saveError ? 'No se pudo guardar este cambio. Conserva el texto antes de salir.' : 'Ejercicio privado · Guardado en este dispositivo.'}</p></section>`;
 }
 
 function checkpoint(index, state, ui) {

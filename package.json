@@ -56,20 +56,26 @@
     "@capacitor/assets": "^3.0.5",
     "@firebase/rules-unit-testing": "^5.0.2",
     "acorn": "^8.15.0",
-    "node-html-parser": "5.4.2"
+    "node-html-parser": "9.1.0"
   },
   "overrides": {
-    "@grpc/grpc-js": "^1.14.5",
+    "@grpc/grpc-js": "1.14.7",
     "@capacitor/assets": {
-      "sharp": "^0.35.5"
+      "sharp": "^0.35.5",
+      "node-html-parser": "9.1.0",
+      "tar": "8.2.4"
     },
     "@capacitor/cli": {
-      "tar": "^7.5.22"
+      "tar": "8.2.4"
     },
     "xcode": {
       "uuid": "^11.1.1"
     },
-    "glob": "14.0.2",
-    "minimatch": "11.0.1"
+    "glob": "15.0.21",
+    "minimatch": "11.0.33",
+    "@isaacs/nonrecursive-glob-match": "1.1.15",
+    "semver": "7.8.6",
+    "websocket-driver": "0.8.3",
+    "cross-spawn": "7.1.2"
   }
 }

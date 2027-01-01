@@ -75,7 +75,7 @@ export function mountWorkshop(app, page = '', bible) {
         state.drafts[lesson.id][id] ||= {};
         state.drafts[lesson.id][id][step] = input.value.slice(0, 2000);
         const saved = save(), status = host.querySelector('[data-workshop-save-status]');
-        if (status) status.textContent = saved ? 'Ejercicio guardado solo en este dispositivo.' : 'No se pudo guardar. Conserva el texto antes de salir.';
+        if (status) status.textContent = saved ? 'Ejercicio guardado en este dispositivo.' : 'No se pudo guardar. Conserva el texto antes de salir.';
     });
     listen('change', event => {
         const target = event.target;

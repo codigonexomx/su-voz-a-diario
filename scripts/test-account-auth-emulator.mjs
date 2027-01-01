@@ -28,6 +28,9 @@ try {
     await sdk.applyActionCode(auth, code);
     await service.refresh();
     assert.equal(auth.currentUser.emailVerified, true);
+    const token = await sdk.getIdTokenResult(auth.currentUser, true);
+    assert.equal(token.claims.email_verified, true);
+    assert.equal(token.signInProvider, 'password', 'Linked users must meet private library rules');
     const otherAnonymous = await sdk.signInAnonymously(other);
     const conflicting = new AccountRecoveryService({ auth: other, sdk });
     await assert.rejects(conflicting.link(email, password), e => ['auth/email-already-in-use', 'auth/credential-already-in-use'].includes(e.code));
@@ -37,6 +40,17 @@ try {
     await conflicting.recover(email, password, true);
     assert.equal(other.currentUser.uid, originalUid);
     assert.equal(other.currentUser.emailVerified, true);
+    await assert.rejects(conflicting.logout(false));
+    assert.equal(other.currentUser.uid, originalUid);
+    await conflicting.logout(true);
+    assert.equal(other.currentUser.isAnonymous, true);
+    assert.notEqual(other.currentUser.uid, originalUid);
+    assert.equal(auth.currentUser.uid, originalUid);
+    await conflicting.recover(email, password, true);
+    assert.equal(other.currentUser.uid, originalUid);
+    await service.resetPassword(email);
+    const resets = await fetch(`http://${host}/emulator/v1/projects/${projectId}/oobCodes`).then(r => r.json());
+    assert(resets.oobCodes.some(item => item.email === email && item.requestType === 'PASSWORD_RESET'));
     await service.requestDeletion(password, false).then(() => assert.fail('Consent required'), () => {});
     await sdk.deleteUser(auth.currentUser);
     console.log('OK: actual Firebase Auth linking preserves UID, email verification, conflicts/failed login preserve session, second-device recovery');

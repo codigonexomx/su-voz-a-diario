@@ -14,6 +14,9 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ImageSaverPlugin.class);
         EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            setRecentsScreenshotEnabled(false);
+        }
         configureSystemBars();
     }
 

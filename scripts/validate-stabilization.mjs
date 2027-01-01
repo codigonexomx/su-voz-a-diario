@@ -102,7 +102,7 @@ assert.equal(backupCalls, 1, 'Mi camino calls the implemented backup method');
 const appTree = parse(app, { ecmaVersion: 'latest', sourceType: 'module' });
 const exportNode = findNode(appTree, node => node.type === 'Property' && node.key.name === 'exportAllData');
 let exported;
-const backupContext = vm.createContext({ Blob, localStorage, exportJourney, MeditationSessionStorage: storage,
+const backupContext = vm.createContext({ backupDialog: async () => ({ plain: true }), MAX_BACKUP_BYTES: 20971520, Blob, localStorage, exportJourney, MeditationSessionStorage: storage,
     window: { ShareService: { exportBackup: async blob => { exported = JSON.parse(await blob.text()); return { downloaded: true }; } } },
     alert: () => {}, console,
 });

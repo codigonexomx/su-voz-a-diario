@@ -9,7 +9,7 @@
   <main style="max-width: 800px; margin: 40px auto; padding: 0 20px; font-family: Arial, sans-serif; line-height: 1.6;">
     <h1>Política de Privacidad de Su Voz a Diario</h1>
 
-    <p><strong>Última actualización:</strong> octubre de 2026</p>
+    <p><strong>Última actualización:</strong> enero de 2027</p>
 
     <p>Esta Política de Privacidad explica qué información puede tratar Su Voz a Diario, cuándo permanece en tu dispositivo, cuándo se transmite a servicios conectados y cómo se utiliza para operar la aplicación.</p>
 
@@ -31,6 +31,7 @@
     <p>Algunos datos se guardan principalmente en tu dispositivo mediante almacenamiento local del navegador o de la aplicación. Esto puede incluir progreso de lectura, lecturas completadas, rachas, preferencias, tema, idioma, tamaño de lectura, notas personales, resaltados, borradores y respaldos o importaciones que tú generes.</p>
     <p>Estos datos locales ayudan a que la experiencia funcione sin tener que enviar todo a un servidor. Sin embargo, cuando utilizas funciones conectadas, como Comunidad, notificaciones o consultas bíblicas remotas, cierta información sí puede transmitirse para poder prestar esas funciones.</p>
 
+    <p>En Android se excluyen los datos privados del navegador integrado de las copias y transferencias automáticas del sistema. Antes de cambiar de equipo o desinstalar, comprueba la sincronización o guarda un respaldo con su clave.</p>
     <h2>4. Comunidad y contenido que decides publicar</h2>
     <p>Si decides participar en Comunidad, el contenido que publiques se transmite y almacena de forma remota para que pueda mostrarse dentro de la aplicación. Esto puede incluir publicaciones, respuestas, Ecos, peticiones de oración, testimonios, reacciones, reportes y respuestas relacionadas con la Pregunta del Día.</p>
     <p>El contenido comunitario puede tener naturaleza religiosa o espiritual. Su Voz no usa ese contenido para inferir formalmente tus creencias personales, pero debes considerar que lo que publiques puede revelar aspectos de tu vida espiritual a otros usuarios si se muestra públicamente.</p>
@@ -40,6 +41,11 @@
     <h2>5. Identificadores técnicos y autenticación anónima</h2>
     <p>Su Voz utiliza Firebase Authentication con autenticación anónima. Esto significa que Firebase puede generar un identificador técnico de usuario para autenticar operaciones, mantener una sesión y asociar funciones como Comunidad, reacciones, contenido propio, notificaciones o preferencias conectadas.</p>
     <p>Este identificador no equivale a una cuenta convencional visible con correo electrónico, contraseña o teléfono. Aun así, es un identificador técnico que puede vincularse a ciertas acciones realizadas dentro de la aplicación.</p>
+    <h3>Mi biblioteca personal</h3>
+    <p>La sincronización es opcional. Puedes realizarla manualmente o autorizarla de manera automática en cada dispositivo. Si verificas tu correo y confirmas la revisión, Su Voz cifra en tu dispositivo las meditaciones y sus favoritos, notas, referencias, subrayados, lecturas, rachas, revisiones y ejercicios del taller. Firestore almacena la copia cifrada y sus versiones anteriores junto con el identificador de tu cuenta y datos técnicos de versión y tamaño. Esta función no publica tus escritos en Comunidad ni los envía a Analytics.</p>
+    <p>Si activas la sincronización automática, el navegador o la app guardan en IndexedDB una clave de cifrado no exportable, una referencia cifrada de la última sincronización y su versión. Esto permite intercambiar cambios sin volver a escribir la clave mientras la app está abierta con la misma cuenta verificada. Al volver a conectarse, la app revisa los cambios pendientes. Puedes desactivar esta opción en Ajustes. Al desactivarla o cerrar sesión se revoca el acceso automático en este dispositivo y se solicita eliminar la clave local. No se elimina la copia remota.</p>
+    <p>Necesitas la clave personal para abrir la copia en otro equipo o volver a activar la sincronización. Su Voz no guarda esa clave en el servidor ni puede recuperarla al cambiar tu contraseña. Guarda la clave por separado. Tras sincronizar, Su Voz bloquea su pantalla al cerrar sesión. La cuenta original o la clave personal permiten abrirla. Este bloqueo no cifra el almacenamiento local. Al exportar, puedes crear un archivo cifrado con una clave independiente o elegir el formato anterior sin cifrar. La clave del archivo no se envía a Su Voz. Los respaldos que compartas quedan bajo tu control. En dispositivos que nunca se sincronizaron, cerrar sesión deja los datos locales visibles. Usa un perfil de uso personal y protege su acceso.</p>
+    <p>La sincronización conserva versiones. Eliminar contenido localmente no elimina la copia remota y el contenido puede volver a descargarse. Puedes solicitar la eliminación de la biblioteca y sus versiones escribiendo a ricardogz777@gmail.com o solicitar la eliminación de la cuenta desde Ajustes.</p>
     <p>Si vinculas voluntariamente un correo, la vinculación conserva el identificador de tu sesión actual. Recuperar una cuenta distinta no fusiona automáticamente sus contenidos con otra identidad. El correo vinculado y la condición de moderador no se muestran públicamente como nombre de Comunidad.</p>
 
     <h2>6. Notificaciones</h2>
@@ -77,7 +83,7 @@
     <p>Puedes borrar determinados datos locales desde las opciones de la aplicación, como progreso, preferencias, notas, resaltados y otros datos guardados en el dispositivo. También puedes eliminar determinados contenidos propios de Comunidad, como publicaciones, respuestas o peticiones de oración, cuando la función correspondiente esté disponible.</p>
     <p>Existe una limpieza automática parcial para publicaciones antiguas de Comunidad, pero no debe interpretarse como una garantía de eliminación automática de todos los datos remotos dentro de un plazo específico.</p>
     <p>Puedes solicitar la eliminación de tu cuenta y los datos remotos asociados desde Ajustes o mediante el procedimiento publicado en <a href="eliminar-cuenta.html">Eliminación de cuenta y datos</a>. La solicitud se registra para revisar su titularidad y tramitar su alcance; no debe interpretarse como un borrado instantáneo. Puedes contactar al responsable para consultar su estado.</p>
-    <p>Si desinstalas la aplicación o borras los datos del navegador, pueden eliminarse datos locales del dispositivo, pero eso no necesariamente elimina datos remotos que hayas publicado o generado. Vincular o recuperar una cuenta tampoco sincroniza automáticamente tus meditaciones privadas entre dispositivos: para esas notas locales se utiliza el respaldo.</p>
+    <p>Si desinstalas la aplicación o borras los datos del navegador, pueden eliminarse datos locales del dispositivo, pero eso no necesariamente elimina datos remotos que hayas publicado o generado. Vincular o recuperar una cuenta no inicia ninguna sincronización. Puedes solicitarla en Ajustes, dentro de Mi biblioteca personal.</p>
 
     <h2>13. Privacidad de menores</h2>
     <p>Su Voz contiene contenido bíblico y educativo. La aplicación no está diseñada para recopilar deliberadamente información personal de menores de edad. Si un menor utiliza funciones comunitarias, debe hacerlo con acompañamiento de un padre, madre, tutor o adulto responsable, y evitar publicar información personal sensible.</p>

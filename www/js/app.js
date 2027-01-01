@@ -12,6 +12,9 @@ import { renderJourney, handleJourney } from './JourneyView.js';
 import { mountWorkshop, getWorkshopReturnHref } from './workshop/WorkshopController.js';
 import { WorkshopScripture } from './workshop/WorkshopScripture.js';
 import { WORKSHOP_KEY, validateWorkshopState } from './services/WorkshopStorage.js';
+import { backupDialog, protectBackup } from './services/ProtectedBackup.js';
+import { installAutomaticLibrary } from './AutomaticLibrary.js';
+import { installLibraryLock } from './PrivateLibraryLock.js';
 import { renderAccountPanel } from './AccountPanel.js';
 import { readingIcon } from './utils/readingIcons.js';
 import { DailyReadingNarrator, chunkDailyVoiceText } from './reading/DailyReadingNarrator.js';
@@ -1293,6 +1296,8 @@ _authInitPromise: null,
     console.log('[App] Inicializando...');
 
     this.cacheDOM();
+    installLibraryLock(this);
+    installAutomaticLibrary(this);
     this.initializeCommunitySafety();
     this.bindSelectionPanelEvents();
     this.bindVerseImageEditorEvents();
@@ -1352,6 +1357,8 @@ if (this._pendingPushHash) {
 this.updateStreakUI();
 
 await this.initAuth().then(async () => {
+    this.checkPrivateLibraryLock?.();
+    this.librarySync?.resume();
     try {
         if (!this.currentUser?.uid) {
             console.warn('[Community] Badge omitido: no hay usuario autenticado');
@@ -1400,7 +1407,7 @@ console.log('[App] Inicialización completada');
         analyticsService.init({
             platform: this.getAnalyticsPlatform(),
             appVersion: '2.1',
-            pwaVersion: '293'
+            pwaVersion: '297'
         });
         window.SuVozAnalytics = analyticsService;
     },
@@ -7355,7 +7362,7 @@ syncAppBadge: function(count) {
 
         const html = `
             <div class="note-box devotional-flow" data-devotional-flow="v42">
-                <div class="note-privacy">🔒 Estas reflexiones son privadas y solo se guardan en tu dispositivo.</div>
+                <div class="note-privacy">🔒 Estas reflexiones se guardan aquí. Puedes sincronizarlas de forma privada desde Ajustes.</div>
                 
                 ${this._renderDevotionalHeader(globalStats, activeIndex, steps.length)}
                 ${this._renderDevotionalStepper(steps, activeStep, note, reading.date)}
@@ -18118,7 +18125,7 @@ renderStats: function() {
     renderSettings: function() {
         this.$content.innerHTML = `
             <div class="settings-container">
-                <section class="account-settings" id="account-settings" aria-label="Cuenta y recuperación"></section>
+                <section class="setting-card account-settings" id="account-settings" aria-label="Mi cuenta Su Voz"></section>
                 <div class="setting-card">
                     <h3>🔔 Notificaciones</h3>
                     <div class="setting-item">
@@ -18149,7 +18156,7 @@ renderStats: function() {
                 <div class="setting-card">
                     <h3>💾 Datos y Respaldo</h3>
                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
-                        Guarda una copia completa de tus lecturas, racha, reflexiones, avatar y preferencias para restaurarlos en cualquier momento.
+                        Protege tus lecturas, reflexiones y preferencias con una clave exclusiva para el archivo. También puedes importar respaldos anteriores.
                     </p>
                     <div class="setting-item" style="display: flex; flex-direction: column; gap: 8px;">
                         <button id="export-data" class="btn-primary" style="width: 100%; justify-content: center; font-weight: 700; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 10px; cursor: pointer;">
@@ -18307,7 +18314,11 @@ if (notificationsToggle) {
         }
         
         if (importFile) {
-            importFile.addEventListener('change', (e) => this.importData(e.target.files[0]));
+            importFile.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                e.target.value = '';
+                this.importData(file);
+            });
         }
         
         if (resetBtn) {
@@ -18319,6 +18330,8 @@ if (notificationsToggle) {
     
    exportAllData: async function() {
     try {
+    const choice = await backupDialog(this);
+    if (!choice) return;
     const uid = this.currentUser?.uid || null;
     let userProfile = uid ? this.userProfilesCache?.[uid] : null;
 
@@ -18390,14 +18403,20 @@ if (notificationsToggle) {
         allData.journeyBackup.entries[MeditationSessionStorage.getSessionKey(id)] = raw;
     }
     allData.journeyBackup.entries[MeditationSessionStorage.getIndexKey()] = JSON.stringify(MeditationSessionStorage.getAllMetadata());
-    const blob = new Blob([JSON.stringify(allData, null, 2)], { type: 'application/json' });
-    const result = await window.ShareService.exportBackup(blob, `su-voz-backup-${this.getTodayDateStr()}.json`);
+    const payload = choice.plain ? allData : await protectBackup(allData, choice.code);
+    if (uid !== (this.currentUser?.uid || null)) return;
+    const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+    if (blob.size > MAX_BACKUP_BYTES) {
+        this.showToast('El archivo supera los 20 MB permitidos para importar. Conserva los originales.', 7000);
+        return;
+    }
+    const result = await window.ShareService.exportBackup(blob, `su-voz-backup-${choice.plain ? '' : 'cifrado-'}${this.getTodayDateStr()}-${Date.now()}.json`);
     if (result?.canceled) return;
 
-    alert('Este respaldo contiene tus meditaciones, lecturas, avatar y preferencias locales. No recupera tu identidad de Comunidad ni el control de publicaciones en otro dispositivo. Guárdalo en un lugar seguro.');
+    if (choice.plain) alert('Este respaldo contiene tus meditaciones, lecturas, avatar y preferencias locales. No recupera tu identidad de Comunidad ni el control de publicaciones en otro dispositivo. Guárdalo en un lugar seguro.');
     this.showToast('Respaldo de datos locales exportado correctamente');
     } catch (error) {
-        console.error('[Backup] No se pudo exportar:', error);
+        console.error('[Backup] No se pudo exportar.');
         this.showToast('No se pudo generar el respaldo. Tus datos no se han borrado.', 7000);
     }
 },
@@ -18408,12 +18427,25 @@ if (notificationsToggle) {
             this.showToast('El respaldo supera el limite de 20 MB. No se ha importado.', 7000);
             return;
         }
+        const importUid = this.currentUser?.uid;
         const reader = new FileReader();
         reader.onload = async (e) => {
             let restored = false;
             try {
-                const data = JSON.parse(e.target.result);
-                
+                let data = JSON.parse(e.target.result);
+                if (importUid !== this.currentUser?.uid) return;
+                if (data?.format) {
+                    const unlocked = await backupDialog(this, data);
+                    if (!unlocked) return;
+                    data = unlocked.value;
+                }
+                const canRestore = () => importUid === this.currentUser?.uid && !this.workshopMemoryState &&
+                    !Object.keys(this.pendingMeditationNotes || {}).length && !Object.keys(this.journeyDrafts || {}).length &&
+                    !MeditationSessionStorage.pendingSessions.size;
+                if (!canRestore()) {
+                    this.showToast('Guarda los borradores pendientes y revisa tu sesión antes de importar.', 7000);
+                    return;
+                }
                 const plan = prepareLocalBackup(data, { uid: this.currentUser?.uid || null, settings: this.settings });
 
                 const summaryItems = [
@@ -18426,11 +18458,13 @@ if (notificationsToggle) {
                     data.highlights ? `• ${Object.keys(data.highlights || {}).length} versículos resaltados` : null
                 ].filter(Boolean).join('\n');
 
-                const confirmMsg = `📥 Se restaurará lo siguiente desde el respaldo:\n\n${summaryItems}\n\n¿Deseas restaurar tus datos ahora?`;
+                const confirmMsg = `📥 Se restaurará lo siguiente desde el respaldo:\n\n${summaryItems}\n\n${this.librarySync?.enabled() ? 'Se desactivará la sincronización automática. Revisa la biblioteca antes de volver a activarla.\n\n' : ''}¿Deseas restaurar tus datos ahora?`;
                 if (!confirm(confirmMsg)) {
                     return;
                 }
 
+                if (this.librarySync?.enabled()) await this.librarySync.disable();
+                if (!canRestore()) return;
                 restoreLocalBackup(localStorage, plan);
                 restored = true;
 
@@ -18470,7 +18504,7 @@ if (notificationsToggle) {
                 this.showToast('✅ Datos y avatar restaurados correctamente', 'success');
                 setTimeout(() => location.reload(), 1500);
             } catch (error) {
-                console.error('Error importando:', error);
+                console.error('[Backup] No se pudo completar la importación.');
                 alert(restored ? 'El respaldo local se restauró, pero no se pudo actualizar la vista. Cierra y vuelve a abrir Su Voz.'
                     : error instanceof AggregateError ? error.message
                     : 'No se pudo importar el respaldo. Revisa el archivo y el espacio disponible. No se han aplicado los cambios de la importación.');
@@ -18494,6 +18528,7 @@ if (notificationsToggle) {
             }
         }
 
+        void this.librarySync?.disable();
         keys.forEach(key => this.storage.remove(key));
 
         this.userProfilesCache = {};
@@ -18978,7 +19013,13 @@ initPushNotifications: async function() {
 
 setCurrentAuthUser: function(user, previousUid = this.currentUser?.uid) {
     this.currentUser = user;
+    this.librarySync?.session();
+    this.closePrivateLibraryOnSwitch?.();
+    this.closeBackupOnSwitch?.();
+    this.checkPrivateLibraryLock?.();
     this.notificationCenter?.initialize(user);
+    const panel = this.$content?.querySelector('#account-settings');
+    if (panel) renderAccountPanel(this, panel);
     if (!previousUid || previousUid === user?.uid) return;
     this._communityRenderId = (this._communityRenderId || 0) + 1;
     this.communityPersonalPrayerStates = {};
@@ -19001,6 +19042,7 @@ setCurrentAuthUser: function(user, previousUid = this.currentUser?.uid) {
 
 prepareAccountRecovery: async function() {
     this._accountRecoveryPending = true;
+    this.librarySync?.pause();
     try {
         const deviceId = localStorage.getItem('su-voz-device-id');
         if (!deviceId) return;
@@ -19011,12 +19053,14 @@ prepareAccountRecovery: async function() {
         // This session cannot detach another identity's registration; leave it untouched.
         if (error?.code === 'functions/permission-denied' && error?.message === 'NOT_OWNER') return;
         this._accountRecoveryPending = false;
+        this.librarySync?.resume();
         throw error;
     }
 },
 
 finishAccountRecovery: async function() {
     this._accountRecoveryPending = false;
+    this.librarySync?.resume();
     try {
         const token = localStorage.getItem('su-voz-fcm-token');
         if (token && this.settings.notificationsEnabled && !(await this.savePushToken(token))) {
@@ -21169,6 +21213,7 @@ if (libraryAction) {
     const action = libraryAction.dataset.action;
     const id = libraryAction.dataset.sessionId;
     const session = id ? MeditationSessionStorage.get(id) : null;
+    if (action === 'library-settings') { this.navigate('settings'); return; }
     if (action === 'library-backup') { this.exportAllData(); return; }
     if (action === 'library-today') { this.navigate('reading', this.getTodayDateStr()); return; }
     if (action === 'library-quick-filter') {
@@ -21762,7 +21807,7 @@ document.addEventListener('keydown', (e) => {
                     <div class="meditation-library-filters" id="meditation-library-filters"></div>
                 </div>
 
-                <p class="library-local-note">Tus meditaciones son privadas y se guardan en este dispositivo. <button type="button" data-action="library-backup">Guardar respaldo</button></p>
+                <p class="library-local-note">Tus meditaciones se guardan aquí. <button type="button" data-action="library-settings">Sincronizar desde Ajustes</button> <button type="button" data-action="library-backup">Guardar respaldo</button></p>
                 <div aria-live="polite" class="sr-only" id="library-a11y-announcer"></div>
 
                 <div class="meditation-library-results" id="library-results-container">
@@ -23208,6 +23253,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 });
 
+App.hasPendingPrivateWork = () => Boolean(App.workshopMemoryState || App.libraryEditorSessionId ||
+    Object.keys(App.journeyDrafts || {}).length || Object.keys(App.pendingMeditationNotes || {}).length ||
+    MeditationSessionStorage.pendingSessions.size);
 window.App = App;
 window.addEventListener('beforeunload', event => {
     if (!Object.keys(App.pendingMeditationNotes || {}).length && !MeditationSessionStorage.pendingSessions.size) return;

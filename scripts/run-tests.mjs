@@ -10,7 +10,7 @@ const checks = [
     'validate-bible-continuous-voice', 'validate-bible-study', 'validate-bible-plain', 'validate-bible-reader-presentation',
     'validate-rvr1960', 'validate-rvr1960-references', 'validate-rvr1960-strong', 'validate-rvr1960-links', 'validate-ntv', 'validate-tla-bible', 'validate-commentary', 'validate-commentary-ui', 'validate-bible-phase3', 'validate-bible-phase6', 'validate-bible-phase7',
     'validate-bottom-nav', 'validate-deepening-keyboard', 'validate-deepening-steps', 'validate-meditation-learning', 'validate-glass-nav', 'validate-deep-links',
-    'test-community-hotfix-203', 'audit-bottom-nav', 'validate-stabilization', 'validate-account-recovery',
+    'test-community-hotfix-203', 'audit-bottom-nav', 'validate-stabilization', 'validate-account-recovery', 'validate-private-library', 'validate-automatic-library', 'validate-protected-backup',
     'validate-community-global', 'validate-community-experience', 'validate-local-backup', 'validate-app-check', 'validate-private-assets',
 ].map(name => [`scripts/${name}.mjs`]);
 checks.push(['scripts/validate-readings-q4-2026.mjs', '--require-complete']);
@@ -30,6 +30,7 @@ if (process.argv.includes('--emulator')) {
         throw new Error('A local Auth emulator is required. Production is forbidden.');
     }
     checks.push(['scripts/test-account-auth-emulator.mjs']);
+    checks.push(['scripts/test-private-library-emulator.mjs']);
     checks.push(['scripts/test-account-deletion-rules.mjs']);
     for (const file of ['scripts/test-community-rules.mjs', 'functions/stabilization.test.js',
         'functions/communityIdentityConcurrency.test.js', 'functions/communityPrayerConcurrency.test.js',

@@ -18,8 +18,8 @@ android {
         applicationId "app.suvoz"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 73
-        versionName "1.5.41"
+        versionCode 74
+        versionName "1.5.42"
         testInstrumentationRunner project.hasProperty('navQa') ? "app.suvoz.NavAuditInstrumentation" : "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

@@ -106,6 +106,10 @@ public class NavAuditInstrumentation extends Instrumentation {
     public void releaseNavigationAndUpgrade() throws Exception {
         assertEquals("Only disposable emulator", "1", shell("getprop ro.kernel.qemu"));
         String phase = arguments.getString("phase", "candidate");
+        if (phase.startsWith("library74")) {
+            assertEquals("Network isolated", "1", shell("settings get global airplane_mode_on"));
+            assertEquals("Wi-Fi disabled", "0", shell("settings get global wifi_on"));
+        }
         if (phase.equals("commentary61") || phase.equals("commentary62") || phase.equals("commentary63")) {
             // Check isolation before the app can initialize any production service.
             assertEquals("Network isolated before app launch", "1", shell("settings get global airplane_mode_on"));
@@ -125,6 +129,44 @@ public class NavAuditInstrumentation extends Instrumentation {
         assertNotNull(web);
         awaitJs("document.querySelector('#nav-home') && document.querySelector('#app-content')?.textContent.length > 100");
         SystemClock.sleep(1500);
+        if (phase.startsWith("library74")) {
+            boolean seed = phase.equals("library74seed");
+            String installed = shell("dumpsys package app.suvoz");
+            assertTrue("Expected package version", installed.contains("versionCode=" + (phase.equals("library74verify") ? "74 " : "73 ")));
+            String fixture = """
+              ({
+                'su-voz-note-2026-10-01': {dios:'Prueba sin red • áéí'},
+                'su-voz-read-dates':['2026-10-01','2026-10-02'],
+                'su-voz-highlights-bible-jhn-3':[{text:'Prueba de color',color:'green'}],
+                'su-voz-selection-notes-bible-jhn-3':[{text:'Prueba',note:'Anotación'}],
+                'su-voz-meditation-qa74':{id:'qa74',title:'Prueba',readingId:'2026-10-02',notes:{respuesta:'Ejemplo'},status:'draft',favorite:true},
+                'su-voz-meditation-index':[{id:'qa74',readingId:'2026-10-02',favorite:true,status:'draft'}],
+                'su-voz-workshop-v1':{version:1,updatedAt:123,lastLesson:null,reviewed:[],passages:{},stages:{},drafts:{aplicacion:{samaritano:{0:'Ejercicio'}}},answers:{}}
+              })
+              """;
+            if (seed) {
+                assertEquals("Disposable fresh installation", "true", js("!localStorage.getItem('su-voz-note-2026-10-01') && !localStorage.getItem('su-voz-meditation-qa74')"));
+                js("Object.entries(" + fixture + ").forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)))");
+            }
+            if (seed) SystemClock.sleep(5000);
+            assertEquals("Missing or changed fixture keys", "[]", js("Object.entries(" + fixture + ").filter(([k,v])=>localStorage.getItem(k)!==JSON.stringify(v)).map(([k])=>k+(localStorage.getItem(k)===null?' missing':' changed'))"));
+            assertEquals("No silent opt-in", "true", js("!localStorage.getItem('su-voz-library-auto-v1')"));
+            if (phase.equals("library74verify")) {
+                js("App.navigate('settings')");
+                awaitJs("document.querySelector('[data-account=backup]')");
+                assertEquals("Web Crypto available", "true", js("!!crypto.subtle"));
+                js("import(location.origin+'/js/services/PrivateLibrary.js').then(m=>window.qaCount=Object.keys(m.captureLibrary(localStorage,'qa').entries).length).catch(e=>window.qaCount=e.code||e.name)");
+                awaitJs("window.qaCount !== undefined");
+                assertTrue("Capture fixture count or failure code " + js("window.qaCount"), "true".equals(js("window.qaCount>=6")));
+                js("document.querySelector('[data-account=backup]').click()");
+                awaitJs("document.querySelector('.library-sync code')");
+                js("document.querySelector('.library-sync [data-cancel]').click()");
+                js("Promise.all([import(location.origin+'/js/services/ProtectedBackup.js'),import(location.origin+'/js/services/PrivateLibraryCloud.js')]).then(async ([backup,library])=>{const code=library.newLibraryCode();const value=localStorage.getItem('su-voz-note-2026-10-01');const protectedFile=await backup.protectBackup({value},code);window.qaProtected=(await backup.unlockBackup(protectedFile,code)).value===value && !JSON.stringify(protectedFile).includes('Prueba')})");
+                awaitJs("window.qaProtected === true");
+                assertEquals("No account auto-binding", "true", js("!localStorage.getItem('su-voz-library-owner-v1')"));
+            }
+            return;
+        }
         if (phase.equals("commentary61")) {
             nativeCommentaryRoundTrip(false);
             return;

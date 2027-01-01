@@ -1,6 +1,6 @@
 "use strict";
 
-const cheerio = require("cheerio");
+const { verseMarkup } = require("./verseMarkup");
 
 const YOU_VERSION_BASE_URL = "https://api.youversion.com/v1";
 const YOU_VERSION_APP_KEY_HEADER = "X-YVP-App-Key";
@@ -304,37 +304,8 @@ function extractPassageVerses(content) {
       nextMarker?.start ?? html.length
     );
     
-    const $pre = cheerio.load(precedingHtml, null, false);
-    const $verse = cheerio.load(verseHtml, null, false);
-    
-    const subtitles = [];
-    $pre('.s, .s1, .s2, .s3, .heading').each((i, el) => subtitles.push($pre(el).text().trim()));
-    $verse('.s, .s1, .s2, .s3, .heading').each((i, el) => {
-       subtitles.push($verse(el).text().trim());
-       $verse(el).remove();
-    });
-    
-    const footnotes = [];
-    const crossReferences = [];
-    
-    $verse('.f, .note, .footnote, .r, .x, .crossreference').each((i, el) => {
-       const $el = $verse(el);
-       const noteText = $el.text().trim();
-       if (noteText) {
-          const isCross = $el.is('.r, .x, .crossreference');
-          if (isCross) {
-             crossReferences.push(noteText);
-             $el.replaceWith(` [[REF:c:${encodeURIComponent(noteText)}]] `);
-          } else {
-             footnotes.push(noteText);
-             $el.replaceWith(` [[REF:f:${encodeURIComponent(noteText)}]] `);
-          }
-       } else {
-          $el.remove();
-       }
-    });
-    
-    const cleanVerseHtml = $verse.html();
+    const { subtitles, footnotes, crossReferences, cleanVerseHtml } =
+      verseMarkup(precedingHtml, verseHtml);
     const text = htmlToPlainText(removeVisualVerseLabels(cleanVerseHtml));
 
     if (text) {

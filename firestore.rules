@@ -209,6 +209,38 @@ service cloud.firestore {
       allow write: if isSignedIn() && request.auth.uid == userId;
     }
 
+    function privateLibraryOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+
+    match /privateLibraries/{uid} {
+      allow get: if privateLibraryOwner(uid);
+      allow create, update: if privateLibraryOwner(uid)
+        && request.resource.data.keys().hasOnly(['version', 'revision', 'count'])
+        && request.resource.data.version == 1
+        && request.resource.data.revision.matches('^[a-f0-9]{24}$')
+        && request.resource.data.count is int
+        && request.resource.data.count >= 1 && request.resource.data.count <= 12;
+    }
+
+    match /privateLibraryParts/{partId} {
+      function ownPart() {
+        return privateLibraryOwner(request.auth.uid)
+          && request.auth.uid.matches('^[A-Za-z0-9_-]+$')
+          && partId.matches('^' + request.auth.uid + '[.]([0-9]|1[01])$');
+      }
+      allow get, delete: if ownPart() && resource.data.uid == request.auth.uid;
+      allow create, update: if ownPart()
+        && request.resource.data.keys().hasOnly(['uid', 'revision', 'payload'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.revision.matches('^[a-f0-9]{24}$')
+        && request.resource.data.payload is bytes
+        && request.resource.data.payload.size() > 0
+        && request.resource.data.payload.size() <= 600000;
+    }
+
     match /accountDeletionGuards/{uid} {
       allow read, write: if false;
     }

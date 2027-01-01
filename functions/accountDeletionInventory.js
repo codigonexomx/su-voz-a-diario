@@ -3,15 +3,15 @@
 const { createHash } = require("node:crypto");
 
 const COLLECTIONS = Object.freeze([
-  "accountDeletionRequests", "accountDeletionGuards", "communityConfiguration", "communityPosts", "communityPostPrivate",
+  "privateLibraries", "privateLibraryParts", "accountDeletionRequests", "accountDeletionGuards", "communityConfiguration", "communityPosts", "communityPostPrivate",
   "communityReplies", "communityReplyPrivate", "communityPrayerRequests", "communityPrayerPrivate",
   "communityPrayerCommitments", "communityReactions", "communityProfiles", "communityNames",
   "userProfiles", "userActivity", "userMetrics", "communityClock", "pushTokens", "notifications",
   "savedPosts", "favoritePosts", "communityTerms", "communityRateLimits", "communityBlocks",
   "communityReports", "communityActivityEvents", "communityActivityDeliveries", "communityDeletionJobs",
 ]);
-const DIRECT = new Set(["communityProfiles", "userProfiles", "userActivity", "userMetrics", "communityClock", "communityTerms"]);
-const OWNER_BY_COLLECTION = Object.freeze({ communityNames: "uid", pushTokens: "uid", notifications: "userId",
+const DIRECT = new Set(["privateLibraries", "communityProfiles", "userProfiles", "userActivity", "userMetrics", "communityClock", "communityTerms"]);
+const OWNER_BY_COLLECTION = Object.freeze({ privateLibraryParts: "uid", communityNames: "uid", pushTokens: "uid", notifications: "userId",
   communityReactions: "userId", communityPrayerCommitments: "ownerUid", savedPosts: "userId", favoritePosts: "userId" });
 const RATE_ACTIONS = ["post", "reply", "prayer", "report", "block", "bible", "account"];
 const OWNER_FIELDS = ["ownerUid", "uid", "userId", "authorUid"];

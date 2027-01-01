@@ -98,5 +98,7 @@
       ]
     }
   ],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    { "collectionGroup": "privateLibraryParts", "fieldPath": "payload", "indexes": [] }
+  ]
 }

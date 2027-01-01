@@ -84,7 +84,7 @@ let confirms = 0, reloads = 0, allowImport = false;
 const uiStorage = new Storage();
 uiStorage.setItem('auth-fixture', 'preserved');
 const context = vm.createContext({
-    prepareLocalBackup, restoreLocalBackup, MAX_BACKUP_BYTES, AggregateError,
+    prepareLocalBackup, restoreLocalBackup, MAX_BACKUP_BYTES, AggregateError, MeditationSessionStorage: { pendingSessions: new Map() },
     localStorage: uiStorage, window: {}, location: { reload: () => reloads++ },
     console: { error() {}, warn() {} }, alert: value => alerts.push(value),
     confirm: () => { confirms++; return allowImport; }, setTimeout: callback => callback(),
